@@ -1,4 +1,4 @@
-# OmniPilot · 多模态 Agent Harness 与视频创作评测平台
+# OmniPilot｜面向多轮视频创作的多模态 Agent Harness
 
 用一句话从课程视频中剪出带字幕的片段，再通过对话修改其中一段。OmniPilot 将每次剪辑保存为可回滚的版本，并记录 Agent 的工具调用，让开发者能追查一次剪错发生在选段、参数还是渲染环节。
 
