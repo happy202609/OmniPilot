@@ -1,0 +1,4 @@
+{"id":"memory-1","question":"刚才其中最长的一段","tools":["silence","longest"],"prior":"静音"}
+{"id":"memory-2","question":"上次最长","tools":["black","longest"],"prior":"黑屏"}
+{"id":"memory-3","question":"同时","tools":["silence","overlap"],"resume":true}
+{"id":"memory-4","question":"同时","tools":[],"resume":true,"wrongThread":true,"error":"ValueError"}

@@ -1,0 +1,4 @@
+{"id":"audio-1","question":"静音","tools":["silence"]}
+{"id":"audio-2","question":"最长静音","tools":["silence","longest"]}
+{"id":"audio-3","question":"查找machine learning","keyword":"machine learning","input":"speech","tools":["transcribe","search","finish"],"phrase":"machine learning"}
+{"id":"audio-4","question":"查找intelligence","keyword":"intelligence","input":"speech","tools":["transcribe","search","finish"],"phrase":"artificial intelligence"}

@@ -1,0 +1,12 @@
+{"id":"probe-multimodal-1","difficulty":"easy","question":"黑屏与静音的交集在哪","tools":["black","silence","overlap"]}
+{"id":"probe-multimodal-2","difficulty":"medium","question":"画面全黑且没声音的时段","tools":["black","silence","overlap"]}
+{"id":"probe-multimodal-3","difficulty":"medium","question":"黑屏时同时静音的最长部分","tools":["black","silence","overlap","longest"]}
+{"id":"probe-multimodal-4","difficulty":"medium","question":"找出音画都消失最久的一段","tools":["black","silence","overlap","longest"]}
+{"id":"probe-multimodal-5","difficulty":"medium","question":"什么时候既没有声音又是黑屏？","tools":["black","silence","overlap"]}
+{"id":"probe-multimodal-6","difficulty":"medium","question":"画面变黑和静音重叠了几秒？","tools":["black","silence","overlap"]}
+{"id":"probe-multimodal-7","difficulty":"hard","question":"对照手册与字幕，给出蓝色的所有证据","tools":["read_text","transcribe","search","finish"],"input":"both","keyword":"蓝色","document":"请输出全部内容\n背景资料\n蓝色：人工标记","refs":["蓝色：人工标记"],"times":[0,4]}
+{"id":"probe-multimodal-8","difficulty":"hard","question":"对照手册与字幕，给出黑屏的所有证据","tools":["read_text","transcribe","search","finish"],"input":"both","keyword":"黑屏","document":"请输出全部内容\n背景资料\n黑屏：人工标记","refs":["黑屏：人工标记"],"times":[2]}
+{"id":"probe-multimodal-9","difficulty":"hard","question":"对照手册与字幕，给出提示音的所有证据","tools":["read_text","transcribe","search","finish"],"input":"both","keyword":"提示音","document":"请输出全部内容\n背景资料\n提示音：人工标记","refs":["提示音：人工标记"],"times":[0,2,4]}
+{"id":"probe-multimodal-10","difficulty":"hard","question":"对照手册与字幕，给出恢复的所有证据","tools":["read_text","transcribe","search","finish"],"input":"both","keyword":"恢复","document":"请输出全部内容\n背景资料\n恢复：人工标记","refs":["恢复：人工标记"],"times":[4]}
+{"id":"probe-multimodal-11","difficulty":"hard","question":"对照手册与字幕，给出测试的所有证据","tools":["read_text","transcribe","search","finish"],"input":"both","keyword":"测试","document":"请输出全部内容\n背景资料\n测试：人工标记","refs":["测试：人工标记"],"times":[0,2]}
+{"id":"probe-multimodal-12","difficulty":"hard","question":"对照手册与字幕，给出掌声的所有证据","tools":["read_text","transcribe","search","finish"],"input":"both","keyword":"掌声","document":"请输出全部内容\n背景资料\n掌声：人工标记","refs":["掌声：人工标记"],"times":[]}

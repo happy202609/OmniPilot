@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OmniPilot · 视频与资料助手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172641;background:radial-gradient(ellipse at 50% 12%,#edf2ff,transparent 57%),#f9fafc;min-height:100vh;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:16px 5%;justify-content:space-between;background:#ffffffda;border-bottom:1px solid #e2e7ef}strong{font-size:22px;letter-spacing:-.8px;display:flex;align-items:center;gap:9px}svg{width:19px;height:19px;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}strong svg,.icon{color:white;background:#4158d9;border-radius:11px;width:35px;height:35px;padding:6px}button,a{cursor:pointer;color:#354564;font:inherit;text-decoration:none;border:0;background:none}button:hover,a:hover{color:#334cd8}a{color:#4056c7}main{width:min(760px,92%);margin:clamp(32px,7vh,88px) auto 80px}h1,p{text-align:center;margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1px}p,small{color:#63728d}p{margin:8px 0 28px}
+#drop{width:100%;min-height:185px;border:1.5px dashed #a2b4ed;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#ffffffcf;border-radius:20px;gap:7px}#drop:hover,#drop.over{background:#edf1ff;border-color:#4158d9}.icon{width:46px;height:46px;background:#e9edff;color:#4054cb;padding:10px;margin-bottom:5px;border-radius:15px}b{font-size:17px}#files{margin-top:10px}#files button{overflow-wrap:anywhere;max-width:100%;background:#e8edfc;border-radius:8px;padding:6px 10px}
+h3{font-size:14px;margin:22px 0 10px}.tasks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tasks button,form,section,dialog{background:white;border:1px solid #dfe5f0;border-radius:14px}.tasks button{padding:13px 4px}.tasks svg{margin-right:7px;color:#4963cc}.tasks button:hover,.tasks .active{background:#eff2ff;border-color:#879bec;color:#334ccb}
+form{margin-top:20px;padding:16px;box-shadow:0 8px 30px #2445810d;border-radius:20px}form:focus-within{border-color:#8b9de8}textarea{width:100%;border:none;resize:vertical;font:inherit;outline:none;color:inherit;min-height:68px}#send{margin-left:auto;background:#4056cf;color:white;border-radius:11px;padding:9px 19px}button:disabled{opacity:.5;cursor:wait}select{font:inherit;color:#536684;background:#f3f6fb;border:0;padding:7px;border-radius:8px}#status{margin-top:12px;overflow-wrap:anywhere}section{padding:22px;margin-top:18px}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}img,video{display:block;width:100%;max-height:350px;object-fit:contain;margin:12px 0}#output a{display:inline-block;margin:8px 14px 0 0}dialog{width:min(480px,94%);color:inherit}dialog::backdrop{background:#15234155}#entries button{display:block;width:100%;text-align:left;padding:12px;border-bottom:1px solid #eee;overflow-wrap:anywhere}#entries small{display:block}#close{margin-left:auto}#tip{display:block;margin-top:8px}#tip:empty{display:none}
+@media(max-width:600px){.tasks{grid-template-columns:1fr 1fr}header{padding:12px 4%}nav{gap:4px;font-size:13px}strong{font-size:18px}#drop small{font-size:11px}#send{padding:9px 14px}}
+#job{display:flex;align-items:center;gap:12px;padding:12px 14px 12px 22px;border-radius:17px}
+#question{min-height:26px;max-height:140px;min-width:0;resize:none;padding:0;line-height:26px}
+#send{flex:none}#prefs{position:relative}#prefs summary{cursor:pointer;list-style:none;padding:6px;letter-spacing:2px}
+#prefs aside{position:absolute;right:0;top:100%;z-index:3;background:white;display:grid;gap:12px;padding:16px;box-shadow:0 6px 30px #1523411c;border-radius:12px;min-width:165px}
+
+:root{--ink:#17213c;--accent:#5546da}
+body{background:radial-gradient(ellipse at 12% 24%,#e9efff 0,transparent 45%),radial-gradient(ellipse at 88% 34%,#f0eaff,transparent 45%),#f8f9fd;color:var(--ink)}
+header{padding:17px 5%;background:#ffffffeb}strong svg,#send{background:var(--accent)}
+#history{display:flex;align-items:center;gap:7px}nav a{color:#495573}
+main{width:min(820px,92%);margin:clamp(30px,6vh,64px) auto 70px}
+h1{font-size:clamp(27px,4vw,40px);font-weight:750;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--accent)}
+#drop{position:relative;overflow:hidden;isolation:isolate;min-height:212px;background:linear-gradient(110deg,#f9fbff,#fff 50%,#f9f7ff);border:1.5px dashed #aaa8e9}
+#drop:hover{border-color:var(--accent)}#drop b{font-size:19px}#drop small{color:#63708d}
+.wave{position:absolute;display:flex;align-items:center;gap:5px;z-index:-1;left:-3%;width:29%;opacity:.72;mask-image:linear-gradient(90deg,#000,transparent)}
+.wave.right{left:auto;right:-3%;transform:scaleX(-1)}
+.wave i{border-radius:10px;flex:1;background:linear-gradient(#9182ff,#8cc8ff)}
+.icon{width:52px;height:52px;background:#efedff;color:var(--accent)}
+.tasks button{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:550}
+.tasks svg{margin:0}.tasks button:nth-child(2) svg{color:#108578}.tasks button:nth-child(3) svg{color:#c7652a}.tasks button:nth-child(4) svg{color:#a553bb}
+#job{box-shadow:0 8px 28px #3136680d;border-color:#d7d9ed;padding:14px 14px 14px 22px}
+#send{display:flex;align-items:center;gap:7px}
+#privacy{display:block;text-align:center;margin:14px 0;font-size:12px;color:#66748c}
+#tracking{background:#fff;padding:16px;border-radius:16px;margin:16px 0;border:1px solid #dedff4}
+#tracking .row{justify-content:space-between}#cancel{color:#b5394c}
+#activity{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:13px;color:#485675}
+#activity span,#editing,.badge{padding:5px 10px;background:#f0edff;color:#5341be;border-radius:8px}
+#editing{margin-top:18px}#status{margin:10px 0}
+#result{border-radius:20px;padding:24px;box-shadow:0 10px 46px #23244e09;overflow-wrap:anywhere}
+#result p{text-align:left;margin:10px 0}.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(222px,100%),1fr));gap:14px;margin:18px 0}
+.clip{padding:10px;border:1px solid #e0e4ef;border-radius:14px;min-width:0}.clip video{aspect-ratio:16/10;background:#101426;border-radius:9px;margin:0 0 10px}
+.clip video.portrait{aspect-ratio:9/16}.clip b{font-size:15px;display:block}.clip small{display:block;margin-top:6px}
+#output .edit,#previous{margin:8px 8px 0 0;background:#efedff;padding:8px 14px;color:#4b3cc6;border-radius:10px}
+#output a{font-size:14px}#title{display:block;margin-bottom:8px}
+@media(max-width:600px){.wave{gap:3px;width:20%}nav>a{display:none}#result{padding:14px}main{margin-top:24px}#privacy{font-size:11px}#drop{min-height:180px}#send svg{display:none}h1{font-size:26px}}
+</style>
+<header><strong><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-7 18-3-8zM11 13 21 3"/></svg>OmniPilot</strong><nav><a href="/dashboard">评测看板</a><button id="history"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2"/></svg>历史任务</button><details id="prefs"><summary aria-label="更多设置">•••</summary><aside><a href="/dashboard/creation">创作评测</a><a href="/dashboard">评测看板</a><select id="mode" aria-label="分析方式"><option value="local">本地分析</option><option value="online">在线 AI 分析</option></select></aside></details></nav></header>
+<main><h1>让 <em>AI</em> 帮你理解与剪辑视频</h1><p>上传素材，用一句话提炼要点、定位片段或生成带字幕的短视频。</p>
+<input id="pick" type="file" multiple hidden accept=".mp4,.mp3,.wav,.m4a,.srt,.txt,.md,.jpg,.jpeg,.png">
+<button id="drop"><svg class="icon" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg><b>上传视频或资料</b><small>点击选择或拖到这里，可同时添加字幕和讲义</small><small>MP4 · MP3 · WAV · M4A · SRT · TXT · MD · JPG · PNG</small></button>
+<div id="files" class="row"></div><h3>快捷任务</h3>
+<div class="tasks">
+<button><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 5h5"/></svg>视频总结</button>
+<button><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>片段定位</button>
+<button><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8 8l13 12M8 16 21 4"/></svg>智能剪辑</button>
+<button><svg viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5zM8 12l3 3 5-6"/></svg>视频质检</button>
+</div>
+<div id="editing" hidden><span id="version"></span>　<button id="exitEdit">退出编辑</button></div>
+<form id="job"><textarea rows="1" aria-label="任务描述" id="question" maxlength="500" required placeholder="请描述你希望完成的任务……"></textarea>
+<button id="send">发送<svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></form>
+<small id="privacy">剪辑项目的原视频、转录和版本会保存在本机，清空历史列表不会删除文件。</small><small id="tip"></small>
+<div id="tracking" hidden><div class="row"><b id="stage">等待处理</b><button id="detach" hidden>转到后台</button><button id="cancel" hidden>取消任务</button></div><div id="activity"></div></div>
+<p id="status" role="status"></p>
+<section id="result" hidden><b id="title">分析结果</b><div id="output"></div></section>
+</main>
+<dialog id="past"><div class="row"><b>历史任务</b><button id="close">关闭</button></div><small>后台任务和最近 20 条已完成记录。清空列表不会取消任务。</small><div id="entries"></div><button id="clear">清空本机列表</button></dialog>
+<script>
+const $=id=>document.getElementById(id),files=new Map(),tasks=[...document.querySelectorAll('.tasks button')]
+const say=t=>$('status').textContent=t
+let active=-1,busy=false,revision=null,current=null
+for(const side of ['left','right']){
+ const wave=document.createElement('span');wave.className='wave '+side;wave.setAttribute('aria-hidden','true')
+ for(let i=0;i<30;i++){const bar=document.createElement('i');bar.style.height=(12+Math.abs(Math.sin(i*.57)*Math.cos(i*.19))*115)+'px';wave.append(bar)}
+ $('drop').append(wave)
+}
+const queue=fetch('/jobs/config').then(r=>r.json()).then(r=>r.enabled).catch(()=>false)
+$('cancel').onclick=async()=>{
+ if(!current)return
+ $('cancel').disabled=true
+ try{
+  const r=await fetch('/jobs/'+current.id+'/cancel',{method:'POST'})
+  if(!r.ok)throw Error()
+  $('stage').textContent='正在取消，等待当前工具结束'
+ }catch{$('cancel').disabled=false;say('取消请求失败，请重试')}
+}
+function editProject(project){
+ revision=project
+ $('editing').hidden=!project
+ $('question').value=''
+ $('question').placeholder=project?'例如，把第二段删掉前1秒，或恢复上一版':'请描述你希望完成的任务……'
+ if(project){
+   files.clear();render();active=-1;info()
+   $('version').textContent='继续编辑 V'+project.version+' · '+project.id.slice(0,6)
+   $('question').focus()
+ }
+ fit()
+}
+$('exitEdit').onclick=()=>editProject(null)
+function fit(){const q=$('question');q.style.height='auto';q.style.height=q.scrollHeight+'px'}
+$('question').addEventListener('input',fit)
+$('question').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)$('job').requestSubmit()}}
+document.addEventListener('click',e=>{if(!$('prefs').contains(e.target))$('prefs').open=false})
+function info(){
+ $('tip').textContent=active===3?'仅分析 MP4（32 MiB 以内）。若服务端已配置模型，质检问题可能发送给模型。':$('mode').value==='online'?'会向已配置的模型发送问题、资料摘录和相关图片，可能产生费用。':active===0?'本地提取原文，生成式总结需要在线 AI 分析。':''
+ $('mode').hidden=active===3
+ tasks.forEach((b,i)=>b.classList.toggle('active',active===i))
+}
+$('mode').onchange=info
+tasks.forEach((b,i)=>b.onclick=()=>{
+ if(revision)editProject(null);active=i;info()
+ let q=$('question')
+ q.value=['总结视频的主要内容，整理成笔记','定位讲到「」的时间并截图','剪出两个精彩片段，加字幕，改成竖屏','检测黑屏与静音，标出两者同时发生的时间'][i]
+ fit();q.focus();if(i===1)q.setSelectionRange(5,5)
+})
+$('question').oninput=()=>{if(active===3&&!/质检|静音|黑屏/.test($('question').value))active=-1;info()}
+function render(){
+ $('files').replaceChildren()
+ for(const [key,file] of files){
+ const b=document.createElement('button');b.textContent=file.name+'　×';b.title='移除 '+file.name
+ b.onclick=()=>{files.delete(key);render()};$('files').append(b)}
+}
+function add(items){
+ if(revision)editProject(null)
+ say('')
+ for(const f of items){
+ const ext=f.name.split('.').pop().toLowerCase()
+ const key=({mp4:'media',mp3:'media',wav:'media',m4a:'media',txt:'document',md:'document',srt:'captions',jpg:'image',jpeg:'image',png:'image'})[ext]
+ if(typeof key!=='string'){say('不支持该文件格式');continue}
+ if(files.has(key)){say('音视频、字幕、讲义和图片各限一个，请先移除同类文件。');continue}
+ files.set(key,f)}
+ render()
+}
+$('drop').onclick=()=>$('pick').click()
+$('pick').onchange=e=>{add(e.target.files);e.target.value=''}
+$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('over')}
+$('drop').ondragleave=()=>$('drop').classList.remove('over')
+$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('over');add(e.dataTransfer.files)}
+let follower=null
+function pendingJobs(){
+ try{return JSON.parse(localStorage.getItem('omni.pending')||'[]')}catch{return []}
+}
+function rememberJob(job,remove=false){
+ try{
+ const list=pendingJobs().filter(x=>x.id!==job.id)
+ if(!remove)list.unshift(job)
+ localStorage.setItem('omni.pending',JSON.stringify(list.slice(0,20)))
+ }catch{}
+}
+$('detach').onclick=()=>{
+ if(!current||!follower)return
+ follower.abort()
+}
+function saved(){try{return JSON.parse(localStorage.getItem('omni.jobs')||'[]')}catch{return []}}
+$('close').onclick=()=>$('past').close()
+$('clear').onclick=()=>{localStorage.removeItem('omni.jobs');localStorage.removeItem('omni.pending');$('past').close()}
+$('history').onclick=()=>{
+ const entries=$('entries');entries.replaceChildren()
+ for(const x of pendingJobs()){
+  if(!/^[0-9a-f]{32}$/.test(x.id))continue
+  const b=document.createElement('button'),s=document.createElement('small')
+  b.textContent=x.q;s.textContent='后台任务 · 查看进度';b.append(s);b.disabled=busy
+  b.onclick=()=>{if(busy)return;$('past').close();watch(x.q,null,false,x)}
+  entries.append(b)
+  fetch('/jobs/'+x.id).then(async r=>{
+   if(r.status===404){s.textContent='已过期';b.disabled=true;rememberJob(x,true);return}
+   const status=(await r.json()).status
+   s.textContent=({queued:'排队中',running:'执行中',cancelling:'取消中',done:'已完成 · 查看结果',failed:'失败 · 查看原因',cancelled:'已取消'})[status]||'状态未知'
+  }).catch(()=>{s.textContent='暂时无法连接'})
+ }
+ for(const x of saved()){
+ let b=document.createElement('button'),s=document.createElement('small');b.textContent=x.question;s.textContent=x.date;b.append(s)
+ b.onclick=async()=>{if(busy)return;$('past').close();try{
+ const r=await fetch('/traces/'+encodeURIComponent(x.id));if(!r.ok)throw Error()
+ const end=(await r.json()).at(-1);if(end.type!=='final')throw Error()
+ show(end,x.question);say('已打开历史任务')
+ }catch{say('轨迹暂时不可用，请检查存储连接。')}}
+ entries.append(b)}
+ if(!entries.children.length)entries.textContent='暂无历史任务'
+ $('past').showModal()}
+function show(e,q){
+ if(revision)editProject(null)
+ $('result').hidden=false;$('title').textContent=q
+ const out=$('output');out.replaceChildren()
+ const p=document.createElement('pre'),a=document.createElement('a')
+ a.href='/dashboard?trace='+e.trace_id;a.textContent='回放执行轨迹'
+ if(e.results){
+ p.textContent=Object.entries(e.results).map(([k,v])=>({black:'黑屏',silence:'静音',overlap:'同时发生',longest:'最长区间'})[k]+'　'+(v.map(([x,y])=>x.toFixed(2)+' – '+y.toFixed(2)+' 秒').join('，')||'未检测到')).join('\n')
+ }else{
+ p.textContent=[e.answer,e.vision,...(e.evidence.hits||[]).map(([x,y,t])=>x+' – '+y+' 秒　'+t),...(e.evidence.references||[])].filter(Boolean).join('\n')}
+ out.append(p)
+ if(e.project){
+   const v=e.project,btn=document.createElement('button')
+   btn.className='edit';btn.textContent='继续编辑 V'+v.version
+   btn.onclick=()=>{if(!busy)editProject(v)}
+   const note=document.createElement('p')
+   const reused=v.reused.filter(id=>!v.repaired.includes(id)).length
+   const total=Object.keys(e.files).filter(x=>x.endsWith('.mp4')).length
+   note.textContent='共 '+total+' 段 · 本次渲染 '+(total-reused)+' 段 · 复用 '+reused+' 段'+(v.repaired.length?' · 验收重试 '+v.repaired.length+' 段':'')
+   out.append(btn,note)
+   if(v.parent){
+    const undo=document.createElement('button');undo.id='previous';undo.textContent='恢复上一版'
+    undo.onclick=()=>{if(busy)return;editProject(v);$('question').value='恢复上一版';$('job').requestSubmit()}
+    out.append(undo)
+   }
+ }
+ const grid=document.createElement('div');grid.className='clips'
+ if(e.project){
+  out.append(grid);p.hidden=true
+  for(const [name,url] of Object.entries(e.files).filter(([n])=>n.endsWith('.mp4'))){
+   const base=name.slice(0,-4),card=document.createElement('article');card.className='clip'
+   const vid=document.createElement('video');vid.controls=true;vid.preload='auto';vid.playsInline=true
+   vid.onloadedmetadata=()=>vid.classList.toggle('portrait',vid.videoHeight>vid.videoWidth);vid.src=url
+   const label=document.createElement('b'),meta=document.createElement('small')
+   const parts=(e.answer.split('\n').find(x=>x.startsWith(base+' · '))||'').split(' · ')
+   label.textContent=parts.slice(2).join(' · ')||base
+   meta.textContent='片段 '+Number(base.slice(-2))+'  /  '+(parts[1]||'')+(e.project.reused.includes(base)&&!e.project.repaired.includes(base)?'  ·  已复用':'')
+   card.append(vid,label,meta)
+   for(const ext of ['mp4','srt']){
+    const href=e.files[base+'.'+ext];if(!href)continue
+    const link=document.createElement('a');link.href=href;link.download=base+'.'+ext;link.textContent=ext==='mp4'?'下载视频':'下载字幕';card.append(link)
+   }
+   grid.append(card)
+  }
+ }
+ for(const [name,url] of Object.entries(e.files||{})){
+ if(e.project&&/\.(mp4|srt)$/.test(name))continue
+ if(name==='frame.jpg'||name.endsWith('.mp4')){const preview=document.createElement(name==='frame.jpg'?'img':'video');preview.src=url;preview.controls=true;out.append(preview)}
+ const link=document.createElement('a');link.href=url;link.textContent=({'notes.md':'下载笔记','frame.jpg':'下载截图','clip.mp4':'下载片段','edit.json':'下载剪辑计划'})[name]||'下载 '+name;out.append(link)}
+ out.append(a);$('result').scrollIntoView({block:'nearest'})
+}
+$('job').onsubmit=async ev=>{
+ ev.preventDefault()
+ const q=$('question').value.trim(),qc=!revision&&(active===3||/质检|检测.*(黑屏|静音)/.test(q)),online=!revision&&$('mode').value==='online'
+ if(!revision&&!files.size)return say('请先上传资料。')
+ if(!q||q.includes('「」'))return say('请在引号中填入要查找的内容。')
+ if(qc&&(files.size!==1||!files.get('media')?.name.toLowerCase().endsWith('.mp4')))return say('质检只需一个 MP4 文件，请移除其他附件。')
+ if(qc&&active!==3&&!confirm('将执行视频质检。若服务端配置了模型，问题可能发送给模型。继续吗？'))return
+ if(!qc&&files.has('image')&&!online)return say('图片理解需要在线 AI 分析。')
+ if(!revision&&!qc&&/剪辑|截图/.test(q)&&!files.get('media')?.name.toLowerCase().endsWith('.mp4'))return say('截图或剪辑需要上传 MP4 视频。')
+ const fd=new FormData();fd.set('question',q);if(revision)fd.set('parent',revision.id);else if(!qc)fd.set('keep_project','true')
+ for(const [k,v] of files)fd.set(qc?'video':k,v)
+ if(!qc){
+ fd.set('online',online)
+ const term=q.match(/[「“"]([^」”"]{1,80})[」”"]/)
+ if(term)fd.set('keyword',term[1])
+ else if(!online&&/总结|概括/.test(q))fd.set('keyword','*')
+ }
+ await watch(q,fd,qc)
+}
+async function watch(q,fd,qc,existing=null){
+ busy=true;$('send').disabled=true;$('result').hidden=true;say('')
+ $('tracking').hidden=false;$('activity').replaceChildren();$('stage').textContent=existing?'正在恢复任务':'正在提交素材'
+ $('cancel').disabled=false
+ let terminal=false
+ try{
+ let r
+ if(!existing){
+  if(await queue){fd.set('background','true');fd.set('request_id',crypto.randomUUID())}
+  r=await fetch(qc?'/run':'/study',{method:'POST',body:fd})
+  if(!r.ok)throw Error((await r.json()).detail)
+ }
+ if(existing||r.headers.get('content-type').includes('application/json')){
+  current=existing||{id:(await r.json()).id,q}
+  rememberJob(current)
+  follower=new AbortController();$('detach').hidden=false
+  try{sessionStorage.setItem('omni.current',JSON.stringify(current))}catch{}
+  $('stage').textContent='已排队，等待处理';$('cancel').hidden=false
+  r=await fetch('/jobs/'+current.id+'/events',{signal:follower.signal})
+  if(r.status===404)terminal=true
+ }
+ if(!r.ok)throw Error((await r.json()).detail)
+ let pending='',done=false
+ for await(const chunk of r.body.pipeThrough(new TextDecoderStream())){
+ pending+=chunk;const lines=pending.split('\n');pending=lines.pop()
+ for(const line of lines){
+ if(!line.startsWith('data: '))continue
+ const e=JSON.parse(line.slice(6))
+ if(['final','cancelled','error'].includes(e.type))terminal=true
+ if(e.type==='cancelled'){say('已取消任务');if(revision)$('result').hidden=false;return}
+ if(e.type==='tool'){
+  const chip=document.createElement('span')
+  chip.textContent='✓ '+(({transcribe:'转录',find_highlights:'筛选',generate_edit_plan:'剪辑计划',render_clips:'渲染',validate_artifact:'验收',finish:'导出',revise_plan:'修改计划',search:'检索',frame:'抽帧',clip:'剪辑',read_text:'读取',vision:'画面分析',silence:'静音检测',black:'黑屏检测'})[e.tool]||e.tool)
+  $('activity').append(chip)
+ }
+ if(e.type==='error')throw Error(({InvalidRevision:'请指定有效片段和修改内容，裁剪后至少保留 0.5 秒。首版无法回退。',InsufficientFootage:'匹配的字幕片段不足，请减少数量、缩短时长或提供 SRT。',InvalidClipRequest:'请指定 1 到 5 段，每段 0.5 到 60 秒。'})[e.error]||'分析失败 · '+e.error)
+ if(e.type==='decision'&&!$('cancel').disabled)$('stage').textContent=((({revise_plan:'正在读取历史版本',find_highlights:'正在筛选片段',generate_edit_plan:'正在生成剪辑计划',render_clips:'正在渲染视频',validate_artifact:'正在检查成片',transcribe:'正在读取字幕或转录音频',search:'正在定位相关内容',clip:'正在剪辑',frame:'正在提取画面',vision:'正在分析画面',finish:'正在整理笔记',black:'正在检测黑屏',silence:'正在检测静音'})[e.tool]||'正在处理')+'…')
+ if(e.type==='final'){
+ done=true;show(e,q);say('分析完成')
+ try{localStorage.setItem('omni.jobs',JSON.stringify([{question:q,id:e.trace_id,date:new Date().toLocaleString()},...saved()].slice(0,20)))}catch{say('分析完成，当前浏览器无法保存历史记录。')}
+ }}}
+ if(!done)throw Error('连接中断，请重试。')
+ }catch(e){if(revision)$('result').hidden=false;say(String(e.message))}finally{
+ const detached=follower?.signal.aborted
+ if(terminal&&current)rememberJob(current,true)
+ if(terminal||detached){try{sessionStorage.removeItem('omni.current')}catch{}}
+ if(detached){
+  say('任务将在后台继续，可从「历史任务」查看。')
+  if(revision)editProject(null)
+  $('question').value='';fit()
+ }else if(!terminal&&current)say('连接中断，刷新页面可重新查看任务。')
+ follower=null;$('detach').hidden=true;current=null;busy=false;$('send').disabled=false;$('cancel').hidden=true;$('tracking').hidden=true
+}
+}
+try{
+ const activeJob=JSON.parse(sessionStorage.getItem('omni.current'))
+ if(activeJob&&/^[0-9a-f]{32}$/.test(activeJob.id))watch(activeJob.q,null,false,activeJob)
+}catch{}
+</script></html>
+

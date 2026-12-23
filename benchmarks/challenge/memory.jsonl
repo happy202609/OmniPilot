@@ -1,0 +1,10 @@
+{"id":"probe-memory-1","difficulty":"hard","question":"刚才其中最长的一段","tools":["silence","longest"],"prior":"静音"}
+{"id":"probe-memory-2","difficulty":"hard","question":"上次查到的区间有哪些","tools":["silence"],"prior":"静音"}
+{"id":"probe-memory-3","difficulty":"hard","question":"它持续最久的那次呢？","tools":["silence","longest"],"prior":"静音"}
+{"id":"probe-memory-4","difficulty":"hard","question":"把前面说的异常再列一次","tools":["silence"],"prior":"静音"}
+{"id":"probe-memory-5","difficulty":"hard","question":"换一下，改查黑屏","tools":["black"],"prior":"静音"}
+{"id":"probe-memory-6","difficulty":"hard","question":"刚才其中最长的一段","tools":["black","longest"],"prior":"黑屏"}
+{"id":"probe-memory-7","difficulty":"hard","question":"上次查到的区间有哪些","tools":["black"],"prior":"黑屏"}
+{"id":"probe-memory-8","difficulty":"hard","question":"它持续最久的那次呢？","tools":["black","longest"],"prior":"黑屏"}
+{"id":"probe-memory-9","difficulty":"hard","question":"把前面说的异常再列一次","tools":["black"],"prior":"黑屏"}
+{"id":"probe-memory-10","difficulty":"hard","question":"换一下，改查静音","tools":["silence"],"prior":"黑屏"}

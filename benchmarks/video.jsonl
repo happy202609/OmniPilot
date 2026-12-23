@@ -1,0 +1,5 @@
+{"id":"video-1","question":"黑屏","tools":["black"]}
+{"id":"video-2","question":"最长黑屏","tools":["black","longest"]}
+{"id":"video-3","question":"截图并剪辑","keyword":"黑屏","input":"video","tools":["transcribe","search","frame","clip","finish"],"times":[2],"color":"black"}
+{"id":"video-4","question":"截图并剪辑","keyword":"恢复","input":"video","tools":["transcribe","search","frame","clip","finish"],"times":[4],"color":"blue"}
+{"id":"video-5","question":"查找缺失","keyword":"缺失","input":"video","tools":["transcribe","search","finish"],"times":[]}

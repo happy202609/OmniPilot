@@ -1,0 +1,4 @@
+{"id":"multimodal-1","question":"黑屏和静音重叠","tools":["black","silence","overlap"]}
+{"id":"multimodal-2","question":"同时发生最长多久","tools":["black","silence","overlap","longest"]}
+{"id":"multimodal-3","question":"查找提示音","keyword":"提示音","input":"both","tools":["read_text","transcribe","search","finish"],"times":[0,2,4],"document":"提示音为440Hz\n背景蓝色","refs":["提示音为440Hz"]}
+{"id":"multimodal-4","question":"查找黑屏","keyword":"黑屏","input":"both","tools":["read_text","transcribe","search","finish"],"times":[2],"document":"画面说明","refs":[]}

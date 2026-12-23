@@ -1,0 +1,228 @@
+[
+  {
+    "id": "unseen-0",
+    "category": "text",
+    "question": "《温控》对应的原文是什么",
+    "terms": [
+      "温控"
+    ],
+    "keyword": "",
+    "document": "设备手册\n检查电源\n温控上限 65°C",
+    "input": "text",
+    "tools": [
+      "read_text",
+      "search",
+      "finish"
+    ],
+    "refs": [
+      "温控上限 65°C"
+    ]
+  },
+  {
+    "id": "unseen-1",
+    "category": "text",
+    "question": "请查“保修期”",
+    "terms": [
+      "保修期"
+    ],
+    "keyword": "",
+    "document": "设备手册\n检查电源\n保修期为三年",
+    "input": "text",
+    "tools": [
+      "read_text",
+      "search",
+      "finish"
+    ],
+    "refs": [
+      "保修期为三年"
+    ]
+  },
+  {
+    "id": "unseen-2",
+    "category": "text",
+    "question": "摘录「负责人」",
+    "terms": [
+      "负责人"
+    ],
+    "keyword": "",
+    "document": "设备手册\n检查电源\n未列明",
+    "input": "text",
+    "tools": [
+      "read_text",
+      "search",
+      "finish"
+    ],
+    "refs": []
+  },
+  {
+    "id": "unseen-3",
+    "category": "text",
+    "question": "查询“货架号”",
+    "terms": [
+      "货架号"
+    ],
+    "keyword": "",
+    "document": "设备手册\n检查电源\n未列明",
+    "input": "text",
+    "tools": [
+      "read_text",
+      "search",
+      "finish"
+    ],
+    "refs": []
+  },
+  {
+    "id": "unseen-4",
+    "category": "text",
+    "question": "搜索 Reboot",
+    "terms": [
+      "Reboot"
+    ],
+    "keyword": "",
+    "document": "设备手册\n检查电源\nReboot once",
+    "input": "text",
+    "tools": [
+      "read_text",
+      "search",
+      "finish"
+    ],
+    "refs": [
+      "Reboot once"
+    ]
+  },
+  {
+    "id": "unseen-5",
+    "category": "text",
+    "question": "找「非标件」",
+    "terms": [
+      "非标件"
+    ],
+    "keyword": "",
+    "document": "设备手册\n检查电源\n非标件单独存放",
+    "input": "text",
+    "tools": [
+      "read_text",
+      "search",
+      "finish"
+    ],
+    "refs": [
+      "非标件单独存放"
+    ]
+  },
+  {
+    "id": "unseen-6",
+    "category": "text",
+    "question": "哪行讲了校准",
+    "terms": [
+      "校准"
+    ],
+    "keyword": "",
+    "document": "设备手册\n检查电源\n传感器校准需断电",
+    "input": "text",
+    "tools": [
+      "read_text",
+      "search",
+      "finish"
+    ],
+    "refs": [
+      "传感器校准需断电"
+    ]
+  },
+  {
+    "id": "unseen-7",
+    "category": "text",
+    "question": "摘录换班说明",
+    "terms": [
+      "换班"
+    ],
+    "keyword": "",
+    "document": "设备手册\n检查电源\n换班前核查清单",
+    "input": "text",
+    "tools": [
+      "read_text",
+      "search",
+      "finish"
+    ],
+    "refs": [
+      "换班前核查清单"
+    ]
+  },
+  {
+    "id": "unseen-8",
+    "category": "video",
+    "question": "请把第2个匹配位置截图留档",
+    "input": "video",
+    "keyword": "提示音",
+    "times": [
+      0,
+      2,
+      4
+    ],
+    "index": 1,
+    "color": "black",
+    "tools": [
+      "transcribe",
+      "search",
+      "frame",
+      "finish"
+    ]
+  },
+  {
+    "id": "unseen-9",
+    "category": "video",
+    "question": "请把第1个匹配位置截图留档",
+    "input": "video",
+    "keyword": "测试",
+    "times": [
+      0,
+      2
+    ],
+    "index": 0,
+    "color": "blue",
+    "tools": [
+      "transcribe",
+      "search",
+      "frame",
+      "finish"
+    ]
+  },
+  {
+    "id": "unseen-10",
+    "category": "video",
+    "question": "请把第3个匹配位置截图留档",
+    "input": "video",
+    "keyword": "提示音",
+    "times": [
+      0,
+      2,
+      4
+    ],
+    "index": 2,
+    "color": "blue",
+    "tools": [
+      "transcribe",
+      "search",
+      "frame",
+      "finish"
+    ]
+  },
+  {
+    "id": "unseen-11",
+    "category": "video",
+    "question": "请把第2个匹配位置截图留档",
+    "input": "video",
+    "keyword": "蓝色",
+    "times": [
+      0,
+      4
+    ],
+    "index": 1,
+    "color": "blue",
+    "tools": [
+      "transcribe",
+      "search",
+      "frame",
+      "finish"
+    ]
+  }
+]

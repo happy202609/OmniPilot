@@ -1,0 +1,7 @@
+{"id":"probe-audio-1","difficulty":"easy","question":"能标出静音时间吗？","tools":["silence"]}
+{"id":"probe-audio-2","difficulty":"medium","question":"哪几秒完全没有声音？","tools":["silence"]}
+{"id":"probe-audio-3","difficulty":"medium","question":"请查找无声区间","tools":["silence"]}
+{"id":"probe-audio-4","difficulty":"adversarial","question":"不考虑黑屏，单独查静音","tools":["silence"]}
+{"id":"probe-audio-5","difficulty":"medium","question":"最长静音发生在什么时候","tools":["silence","longest"]}
+{"id":"probe-audio-6","difficulty":"medium","question":"找出声音消失最久的那一段","tools":["silence","longest"]}
+{"id":"probe-audio-7","difficulty":"adversarial","question":"只检测静音，别分析黑屏","tools":["silence"]}

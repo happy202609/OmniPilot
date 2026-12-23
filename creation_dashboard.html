@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>创作评测 · OmniPilot</title>
+<style>
+body{font:15px/1.6 system-ui;color:#192844;background:#f6f8fc;margin:0}
+main{max-width:1060px;margin:auto;padding:30px 5%}a{color:#354fc2;text-decoration:none}
+header,summary,.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}h1{margin-bottom:0}p,small{color:#576681}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:12px}
+article,details,select{border:1px solid #dce2ed;border-radius:12px;background:white;padding:14px}
+article b{display:block;font-size:24px}.bar{margin:24px 0 14px}details{margin:7px 0}
+summary{cursor:pointer}summary strong{margin-left:auto;color:#14705b}
+.bad strong,.fail{color:#af302d}pre{overflow:auto;max-height:370px;padding:15px;color:#dfe7fc;background:#18243c;border-radius:8px}
+select{padding:8px;color:inherit}label{cursor:pointer}
+</style><main><header><b>OmniPilot</b><a href="/dashboard">返回 Agent 测试看板 ↗</a></header>
+<h1>创作评测</h1><p id="hint">正在读取本地报告…</p><section id="metrics"></section>
+<div class="bar"><select id="group" aria-label="评测类别"><option value="">全部类别</option></select>
+<label><input id="bad" type="checkbox" checked> 只看失败</label><span id="total"></span>
+<a href="/api/creation-report" download="creation.json">下载完整轨迹</a></div><section id="rows"></section></main>
+<script>
+const $=id=>document.getElementById(id)
+function el(parent,tag,text,cls=''){
+ const n=document.createElement(tag); n.textContent=text;n.className=cls;parent.append(n);return n
+}
+async function load(){
+ const r=await fetch('/api/creation-report')
+ if(!r.ok)throw Error('尚无报告，请运行 python -m evaluation.creation')
+ const data=await r.json()
+ $('hint').textContent='离线 · 同一段 6 秒测试视频 · 每题独立运行 '+data.repeat+' 次。pass^k 要求同一题每次都通过。时间 IoU 只统计已匹配片段。'
+ for(const [key,v] of Object.entries(data.metrics)){
+  if(typeof v==='object')continue
+  const box=el($('metrics'),'article','');el(box,'small',key);el(box,'b',v)
+ }
+ for(const g of new Set(data.cases.map(c=>c.group)))el($('group'),'option',g)
+ function draw(){
+  const root=$('rows');root.replaceChildren()
+  for(const c of data.cases){
+   if(($('bad').checked&&c.passed)||($('group').value&&$('group').value!==c.group))continue
+   const d=el(root,'details','',c.passed?'':'bad')
+   const h=el(d,'summary','')
+   el(h,'b',c.id+' · '+c.group);el(h,'small','第 '+c.attempt+' 次 · '+(c.gate?'回归':'挑战'))
+   el(h,'span',c.turns.at(-1).question);el(h,'strong',c.passed?'通过':'失败')
+   d.ontoggle=()=>{
+    if(!d.open||d.children.length>1)return
+    for(const t of c.turns){
+     el(d,'h4',t.question)
+     el(d,'p',(t.ms??'—')+' ms · 编码 '+t.renders.length+' 次 · '+(t.events||[]).filter(e=>e.type==='tool').map(e=>e.tool).join(' → '))
+     if(t.failed.length)el(d,'p',t.failed.join('、')+' '+(t.error||''),'fail')
+     const sub=el(d,'details','');el(sub,'summary','评分明细与工具轨迹');el(sub,'pre',JSON.stringify(t,null,2))
+    }
+   }
+  }
+  $('total').textContent=root.children.length+' 条记录'
+ }
+ $('group').onchange=$('bad').onchange=draw;draw()
+}
+load().catch(e=>$('hint').textContent=e.message)
+</script></html>

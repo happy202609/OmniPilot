@@ -1,0 +1,5 @@
+{"id":"trajectory-1","question":"黑屏","tools":["black"],"fault":"retry"}
+{"id":"trajectory-2","question":"同时","tools":["black"],"fault":"budget","error":"BudgetExceeded"}
+{"id":"trajectory-3","question":"静音","tools":[],"fault":"blocked","error":"NoAllowedTool"}
+{"id":"trajectory-4","question":"静音","tools":[],"fault":"timeout","error":"TimeoutError"}
+{"id":"trajectory-5","question":"查找蓝色","keyword":"蓝色","input":"srt","tools":["transcribe","search","finish"],"times":[0,4]}

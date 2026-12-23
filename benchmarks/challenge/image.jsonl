@@ -1,0 +1,6 @@
+{"id":"probe-image-1","difficulty":"hard","question":"在包含「蓝色」的字幕中选择第1处，截图并剪辑","tools":["transcribe","search","frame","clip","finish"],"input":"video","keyword":"蓝色","times":[0,4],"index":0,"color":"blue"}
+{"id":"probe-image-2","difficulty":"hard","question":"在包含「蓝色」的字幕中选择第2处，截图并剪辑","tools":["transcribe","search","frame","clip","finish"],"input":"video","keyword":"蓝色","times":[0,4],"index":1,"color":"blue"}
+{"id":"probe-image-3","difficulty":"hard","question":"在包含「测试」的字幕中选择第2处，截图并剪辑","tools":["transcribe","search","frame","clip","finish"],"input":"video","keyword":"测试","times":[0,2],"index":1,"color":"black"}
+{"id":"probe-image-4","difficulty":"hard","question":"在包含「提示音」的字幕中选择第2处，截图并剪辑","tools":["transcribe","search","frame","clip","finish"],"input":"video","keyword":"提示音","times":[0,2,4],"index":1,"color":"black"}
+{"id":"probe-image-5","difficulty":"hard","question":"在包含「提示音」的字幕中选择第3处，截图并剪辑","tools":["transcribe","search","frame","clip","finish"],"input":"video","keyword":"提示音","times":[0,2,4],"index":2,"color":"blue"}
+{"id":"probe-image-6","difficulty":"hard","question":"在包含「画面」的字幕中选择第2处，截图并剪辑","tools":["transcribe","search","frame","clip","finish"],"input":"video","keyword":"画面","times":[0,4],"index":1,"color":"blue"}

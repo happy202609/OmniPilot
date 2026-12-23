@@ -1,0 +1,5 @@
+{"id":"text-1","question":"查找KV Cache","keyword":"KV Cache","input":"text","tools":["read_text","search","finish"],"document":"Prefill\nKV Cache 保存历史键值","refs":["KV Cache 保存历史键值"]}
+{"id":"text-2","question":"查找redis","keyword":"redis","input":"text","tools":["read_text","search","finish"],"document":"Redis 缓存\nSQLite","refs":["Redis 缓存"]}
+{"id":"text-3","question":"查找向量检索","keyword":"向量检索","input":"text","tools":["read_text","search","finish"],"document":"向量 检索\n关键词查询","refs":["向量 检索"]}
+{"id":"text-4","question":"查找MoE","keyword":"MoE","input":"text","tools":["read_text","search","finish"],"document":"Attention","refs":[]}
+{"id":"text-5","question":"查找*","keyword":"*","input":"text","tools":["read_text","search","finish"],"document":"第一段\n第二段","refs":["第一段","第二段"]}

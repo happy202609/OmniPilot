@@ -1,0 +1,3 @@
+{"id":"image-1","question":"截图","keyword":"蓝色测试","input":"video","tools":["transcribe","search","frame","finish"],"times":[0],"color":"blue"}
+{"id":"image-2","question":"截图","keyword":"黑屏","input":"video","tools":["transcribe","search","frame","finish"],"times":[2],"color":"black"}
+{"id":"image-3","question":"截图","keyword":"恢复","input":"video","tools":["transcribe","search","frame","finish"],"times":[4],"color":"blue"}
