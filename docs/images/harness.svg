@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="808" viewBox="0 0 1120 808" font-family="Segoe UI, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif"><title>OmniPilot /study · LangGraph 执行循环</title>
+<rect x="1" y="1" width="1118" height="806" fill="#f7f9fd" stroke="#e1e8f2" stroke-width="1.6" rx="22"/>
+<text x="32" y="47" fill="#142740" font-size="30" font-weight="650">OmniPilot   /   Agent Harness</text>
+<text x="862" y="45" fill="#455b73" font-size="21" font-weight="400">LangGraph  ·  /study</text>
+<rect x="32" y="74" width="316" height="94" fill="#ffffff" stroke="#cbd7e7" stroke-width="1.6" rx="14"/>
+<text x="52" y="111" fill="#142740" font-size="23" font-weight="650">任务入口</text>
+<text x="52" y="143" fill="#455b73" font-size="19" font-weight="400">FastAPI  ·  文件与指令</text>
+<rect x="402" y="74" width="316" height="94" fill="#ffffff" stroke="#cbd7e7" stroke-width="1.6" rx="14"/>
+<text x="422" y="111" fill="#142740" font-size="23" font-weight="650">状态初始化</text>
+<text x="422" y="143" fill="#455b73" font-size="19" font-weight="400">Study  ·  载入父版本</text>
+<rect x="772" y="74" width="316" height="94" fill="#ffffff" stroke="#cbd7e7" stroke-width="1.6" rx="14"/>
+<text x="792" y="111" fill="#142740" font-size="23" font-weight="650">任务输出</text>
+<text x="792" y="143" fill="#455b73" font-size="19" font-weight="400">成片、剪辑清单与版本快照</text>
+<path d="M348 121 H393" fill="none" stroke="#2259c7" stroke-width="3" stroke-linejoin="round"/>
+<path transform="translate(401 121) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#2259c7"/>
+<rect x="32" y="215" width="1056" height="415" fill="#eaf1ff" stroke="#abc6fb" stroke-width="1.6" rx="20"/>
+<text x="58" y="257" fill="#2259c7" font-size="24" font-weight="650">执行循环   /   StateGraph</text>
+<text x="635" y="256" fill="#2259c7" font-size="21" font-weight="650">步数上限 8    ·    Token 预算 16,000</text>
+<path d="M560 168 V192 H397 V278 H239 V296" fill="none" stroke="#2259c7" stroke-width="3" stroke-linejoin="round"/>
+<path transform="translate(239 303) rotate(90)" d="M0 0 L-12 -6 V6 Z" fill="#2259c7"/>
+<rect x="62" y="304" width="412" height="193" fill="white" stroke="#bbcef2" stroke-width="1.6" rx="14"/>
+<text x="86" y="346" fill="#2259c7" font-size="26" font-weight="650">01   decision   /   决策</text>
+<text x="86" y="389" fill="#142740" font-size="21" font-weight="400">按任务状态筛选可用工具</text>
+<text x="86" y="424" fill="#142740" font-size="21" font-weight="400">组装上下文，调用模型或规则</text>
+<text x="86" y="459" fill="#142740" font-size="21" font-weight="400">校验工具名、参数与证据索引</text>
+<rect x="646" y="304" width="412" height="193" fill="white" stroke="#bbcef2" stroke-width="1.6" rx="14"/>
+<text x="670" y="346" fill="#007466" font-size="26" font-weight="650">02   execute   /   执行</text>
+<text x="670" y="389" fill="#142740" font-size="21" font-weight="400">复查工具范围与预算，调用工具</text>
+<text x="670" y="424" fill="#142740" font-size="21" font-weight="400">校验输出，按需复核参数</text>
+<text x="670" y="459" fill="#142740" font-size="21" font-weight="400">写回结果，更新步数与用量</text>
+<path d="M474 369 H638" fill="none" stroke="#2259c7" stroke-width="3" stroke-linejoin="round"/>
+<path transform="translate(645 369) rotate(0)" d="M0 0 L-12 -6 V6 Z" fill="#2259c7"/>
+<text x="501" y="352" fill="#2259c7" font-size="20" font-weight="650">工具调用</text>
+<path d="M646 447 H483" fill="none" stroke="#007466" stroke-width="3" stroke-linejoin="round"/>
+<path transform="translate(475 447) rotate(180)" d="M0 0 L-12 -6 V6 Z" fill="#007466"/>
+<text x="502" y="430" fill="#007466" font-size="20" font-weight="650">结果回传</text>
+<path d="M996 304 V283 H1072 V186 H930 V176" fill="none" stroke="#007466" stroke-width="3" stroke-linejoin="round"/>
+<path transform="translate(930 169) rotate(-90)" d="M0 0 L-12 -6 V6 Z" fill="#007466"/>
+<text x="898" y="288" fill="#007466" font-size="18" font-weight="650">finish</text>
+<rect x="62" y="528" width="996" height="76" fill="#fff8ee" stroke="#f2d4af" stroke-width="1.6" rx="14"/>
+<text x="84" y="559" fill="#974412" font-size="21" font-weight="650">异常处理</text>
+<text x="212" y="559" fill="#974412" font-size="20" font-weight="400">暂时性故障可重试，模型决策无效可重选，合计最多 2 次。</text>
+<text x="212" y="587" fill="#974412" font-size="19" font-weight="400">资料任务可纠正检索词或序号。超出预算或无法恢复时结束并记录错误。</text>
+<rect x="32" y="666" width="316" height="116" fill="#ffffff" stroke="#cbd7e7" stroke-width="1.6" rx="14"/>
+<text x="50" y="701" fill="#142740" font-size="22" font-weight="650">多模态工具</text>
+<text x="50" y="734" fill="#455b73" font-size="19" font-weight="400">字幕与转录 · 选段 · 剪辑</text>
+<text x="50" y="762" fill="#455b73" font-size="19" font-weight="400">FFmpeg 本地执行或 MCP</text>
+<path d="M190 631 v34" fill="none" stroke="#9bafca" stroke-width="3" stroke-linejoin="round"/>
+<rect x="402" y="666" width="316" height="116" fill="#ffffff" stroke="#cbd7e7" stroke-width="1.6" rx="14"/>
+<text x="420" y="701" fill="#142740" font-size="22" font-weight="650">轨迹与观测</text>
+<text x="420" y="734" fill="#455b73" font-size="19" font-weight="400">SSE 事件 · 工具参数与结果</text>
+<text x="420" y="762" fill="#455b73" font-size="19" font-weight="400">节点耗时 · Token · 错误</text>
+<path d="M560 631 v34" fill="none" stroke="#9bafca" stroke-width="3" stroke-linejoin="round"/>
+<rect x="772" y="666" width="316" height="116" fill="#ffffff" stroke="#cbd7e7" stroke-width="1.6" rx="14"/>
+<text x="790" y="701" fill="#142740" font-size="22" font-weight="650">离线评测</text>
+<text x="790" y="734" fill="#455b73" font-size="19" font-weight="400">复用任务接口与执行轨迹</text>
+<text x="790" y="762" fill="#455b73" font-size="19" font-weight="400">检查依赖、时间定位与成片</text>
+<path d="M930 631 v34" fill="none" stroke="#9bafca" stroke-width="3" stroke-linejoin="round"/>
+</svg>

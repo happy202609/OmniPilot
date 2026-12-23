@@ -6,7 +6,28 @@
 
 [快速演示](#快速演示) · [工作台截图](docs/images/queue-home.png) · [创作评测](docs/creation.md) · [通用评测摘录](docs/general.md) · [CI 配置模板](docs/ci.yml)
 
-![OmniPilot 工作台中的分段剪辑结果与字幕预览](docs/images/queue-result.png)
+## 一次多轮剪辑
+
+> **第一轮**　剪三段视频，每段 2 秒。
+>
+> **第二轮**　最后一段缩短一秒。
+
+| 01 · 清晨山林 | 02 · 日落归帆 | 03 · 港湾夜色 |
+| :--- | :--- | :--- |
+| ![山林](docs/images/scene1.png) | ![归帆](docs/images/scene2.png) | ![夜色](docs/images/scene3.png) |
+| 0–2 秒 · 复用原片段 | 2–4 秒 · 复用原片段 | **4–6 秒 → 4–5 秒** · 重新编码 |
+
+以上为第二轮输出的实际首帧。第三轮输入「恢复上一版」，三个片段均复用，文件内容与第一版逐字节一致。
+
+[演示视频](docs/coast.mp4) · [配套字幕](docs/coast.srt) · [版本管理测试](test_project.py)
+
+## Agent Harness 如何执行任务
+
+![LangGraph 执行图，决策选择工具，执行节点校验结果并回传，finish 后发布项目版本](docs/images/harness.svg)
+
+[决策与执行](harness/study.py) · [上下文与纠错](harness/reflection.py) · [异常恢复](harness/recovery.py) · [轨迹采集](study_api.py)
+
+上例第一轮依次调用 `transcribe` → `find_highlights` → `generate_edit_plan` → `render_clips` → `validate_artifact` → `finish`。这些是两个图节点循环调度的工具。创作任务遵循固定依赖顺序，在线模式可由模型在候选片段中选择并拟定标题。
 
 ## 从一句话到一次可验证的编辑
 
@@ -40,7 +61,7 @@ Windows 安装 Python 3.13 后，在项目根目录运行 `.\start.cmd`，打开
 .\start-queue.ps1
 ~~~
 
-队列模式打开 http://127.0.0.1:8020/ 。上传 demo.mp4 和 demo.srt，输入“剪三段视频，每段2秒，竖屏加字幕”。点击继续编辑，输入“最后一段缩短一秒”，再恢复上一版。测试视频包含黑屏和提示音，需配套 SRT。原片与转录保存在本机，不要公开 .runs、.env 或 .db-password。
+队列模式打开 http://127.0.0.1:8020/ 。上传 `docs/coast.mp4` 和 `docs/coast.srt`，输入“剪三段视频，每段2秒”。点击继续编辑，输入“最后一段缩短一秒”，再恢复上一版。根目录的 `demo.mp4` 和 `demo.srt` 专供回归评测，含黑屏和提示音。原片与转录保存在本机，不要公开 .runs、.env 或 .db-password。
 
 点击「转到后台」可以继续提交其他任务，从历史任务重新打开。普通模式用 start.cmd 打开 8000 端口，不启动队列。若已有旧虚拟环境，先用 .\.venv\Scripts\python.exe -m pip install -r requirements.txt 安装新依赖。
 
@@ -55,24 +76,7 @@ Windows 安装 Python 3.13 后，在项目根目录运行 `.\start.cmd`，打开
 
 离线演示使用字幕，无需密钥。音频转录需要 Whisper 权重，首次运行可能联网下载。中文混合检索需要本地 BGE 文件，详见 [存储说明](PHASE3.md)。在线模型参数参考 .env.example，写入 .env 后重启。配置密钥后 /run 可发起模型请求，/study 需从更多设置选择在线模式。使用可信资料，模型调用可能产生费用。
 
-## 系统结构
-
-```mermaid
-flowchart LR
- UI[工作台] --> API[FastAPI + SSE]
- API --> G[LangGraph 决策]
- G --> T[工具校验与执行]
- T --> R{资料任务复核}
- R -->|参数不符且预算足够| T
- R -->|结果可用| G
- G --> F[时间区间或笔记与片段]
- T --> C[Redis 缓存]
- G --> S[轨迹与状态存储]
- S --> D[回放与评测看板]
- B[标注样本] --> API
- F --> E[评分与失败诊断]
- E --> D
-```
+## 上下文与纠错边界
 
 /run 维护质检历史与断点。/study 以单次任务的工具结果为上下文，支持完整结果、最近两项、摘要加证据、原始截断。完整结果超 32000 UTF-8 字节时回退到截断。复核只处理明确引号中的检索词与中文序号。每次修正重做一个工具，计入八步预算，单个动作最多修正一次，每个任务最多三次。工具调用成功但不满足明确目标时，错误结果不会进入后续决策。首次参数与纠正后的参数分别计分。失败归因根据可观测事件分类，不能据此推断模型幻觉或上下文丢失。
 
