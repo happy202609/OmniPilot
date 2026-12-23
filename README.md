@@ -23,8 +23,6 @@
 
 ## Agent Harness 如何执行任务
 
-![LangGraph 执行图，决策选择工具，执行节点校验结果并回传，finish 后发布项目版本](docs/images/harness.svg)
-
 [决策与执行](harness/study.py) · [上下文与纠错](harness/reflection.py) · [异常恢复](harness/recovery.py) · [轨迹采集](study_api.py)
 
 上例第一轮依次调用 `transcribe` → `find_highlights` → `generate_edit_plan` → `render_clips` → `validate_artifact` → `finish`。这些是两个图节点循环调度的工具。创作任务遵循固定依赖顺序，在线模式可由模型在候选片段中选择并拟定标题。
